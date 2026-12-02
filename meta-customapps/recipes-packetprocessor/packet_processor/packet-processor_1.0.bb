@@ -9,11 +9,13 @@ SRC_URI = "git://github.com/zengineer24/aeld-final-project.git;protocol=https;br
 
 PV = "1.0+git${SRCPV}"
 # TODO: set to reference a specific commit hash in your assignment repo
-SRCREV = "724100da151556fec63dc44bba7509eecc25c773"
+SRCREV = "69bb3f042899de0f02a80bb592c4e8c15068fee4"
 
 DEPENDS += "libnl"
 RDEPENDS:${PN} += "libnl"
 
+DEPENDS += "paho-mqtt-c"
+RDEPENDS:${PN} += "paho-mqtt-c"
 # This sets your staging directory based on WORKDIR, where WORKDIR is defined at 
 # https://docs.yoctoproject.org/ref-manual/variables.html?highlight=workdir#term-WORKDIR
 # We reference the "server" directory here to build from the "server" directory
@@ -27,8 +29,8 @@ FILES:${PN} += "${bindir}/packet_processor"
 # TODO: customize these as necessary for any libraries you need for your application
 # (and remove comment)
 
-TARGET_CFLAGS += "-I${RECIPE_SYSROOT}/usr/include/libnl3"
-TARGET_LDFLAGS += "-lnl-3 -lnl-genl-3 -lnl-route-3 -lm -lpthread"
+TARGET_CFLAGS += "-I${RECIPE_SYSROOT}/usr/include/libnl3 -I${RECIPE_SYSROOT}/usr/include/paho-mqtt-c"
+TARGET_LDFLAGS += "-lnl-3 -lnl-genl-3 -lnl-route-3 -lm -lpthread -lpaho-mqtt3cs" 
 #INITSCRIPT_PACKAGES="${PN}"
 #INITSCRIPT_NAME:${PN}="S99aesdsocket"
 
