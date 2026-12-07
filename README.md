@@ -3,7 +3,7 @@ This repository contains all files for the yocto portion of the the aeld final p
 You can view the Project Overview page here: https://github.com/zengineer24/aeld-final-project/wiki/Project-Overview
 
 **Please note:**
-For security purposes the wpa_supplicant.conf file was not included in the repo. In order to recreate the exact setup add the following content to a wpa_supplicant.conf file located in /meta-sysconf/recipes-config/wifi-config/files/
+For security purposes configuration files were not included in the repo. In order to recreate the exact setup add the following content to a wpa_supplicant.conf file located in /meta-sysconf/recipes-config/wifi-config/files/
 
 ```ctrl_interface=/var/run/wpa_supplicant
 ctrl_interface_group=0
@@ -17,3 +17,5 @@ network={
   	auth_alg=OPEN
 }
 ```
+
+Additionally, create another file in the same files directory called mqtt.conf. In the file add the mqtt broker's username on the first line and password on the second line which will be used by the application to connect to the broker.
