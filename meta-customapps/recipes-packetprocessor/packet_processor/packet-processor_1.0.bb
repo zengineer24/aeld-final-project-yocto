@@ -9,7 +9,7 @@ SRC_URI = "git://github.com/zengineer24/aeld-final-project.git;protocol=https;br
 
 PV = "1.0+git${SRCPV}"
 # TODO: set to reference a specific commit hash in your assignment repo
-SRCREV = "69bb3f042899de0f02a80bb592c4e8c15068fee4"
+SRCREV = "97a1653f2d0ea58d63ebb836cd9239ffa3260a3d"
 
 DEPENDS += "libnl"
 RDEPENDS:${PN} += "libnl"
